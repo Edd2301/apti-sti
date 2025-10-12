@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payments Management | APTI Admin</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="../common/css/styles.css">
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="../common/images//logo.png" alt="Logo" height="40" class="me-2"> APTI Admin
+    </div>
+    <a href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a href="units.html"><i class="bi bi-building me-2"></i> Units</a>
+    <a href="bills.html"><i class="bi bi-receipt me-2"></i> Bills</a>
+    <a href="payment.html" class="active"><i class="bi bi-cash-coin me-2"></i> Payments</a>
+    <a href="maintenance.html"><i class="bi bi-tools me-2"></i> Maintenance</a>
+    <a href="announcements.html"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+    <a href="tenants.html"><i class="bi bi-people me-2"></i> Tenants</a>
+    <a href="documents.html"><i class="bi bi-file-earmark-text me-2"></i> Documents</a>
+    <a href="sms.html"><i class="bi bi-chat-dots me-2"></i> Rent Reminders</a>
+    <div class="logout mt-auto">
+      <a href="#" id="btn-logout"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <nav class="d-flex justify-content-between align-items-center mb-4">
+      <button class="btn btn-outline-secondary d-lg-none" id="toggleSidebar"><i class="bi bi-list"></i></button>
+      <h4 class="fw-bold text-primary mb-0">Payments Verification</h4>
+      <div class="dropdown">
+        <a href="#" class="text-dark dropdown-toggle text-decoration-none" id="userMenu" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle fs-5"></i> <span id="adminName">Admin</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#">Profile</a></li>
+          <li><a class="dropdown-item text-danger" href="#" id="logout">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-semibold">Tenant Payment Records</h5>
+      <button class="btn btn-main" data-bs-toggle="modal" data-bs-target="#gcashModal">
+        <i class="bi bi-qr-code"></i> View GCash QR
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Payment ID</th>
+            <th>Tenant Name</th>
+            <th>Bill ID</th>
+            <th>Amount</th>
+            <th>Date Submitted</th>
+            <th>Proof of Payment</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="paymentTable">
+          <tr>
+            <td>P-101</td>
+            <td>Juan Dela Cruz</td>
+            <td>B-1001</td>
+            <td>₱ 9,700</td>
+            <td>Oct 9, 2025</td>
+            <td>
+              <img src="../../public/images/Gcash.png" alt="Proof" width="60" class="rounded border proof-image" style="cursor: pointer;">
+            </td>
+            <td><span class="badge bg-warning text-dark">Pending</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline-success me-1 approve-payment" title="Mark as Paid"><i class="bi bi-check2-circle"></i></button>
+              <button class="btn btn-sm btn-outline-danger deny-payment" title="Reject"><i class="bi bi-x-circle"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- GCash Modal -->
+  <div class="modal fade" id="gcashModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">GCash Payment QR Code</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="../common/images/Gcash.png" alt="GCash QR" class="img-fluid rounded shadow" style="max-width: 300px;">
+          <p class="mt-3 mb-0 small text-muted">
+            Tenants should scan this QR code to send payments, then upload a screenshot for verification.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW PROOF MODAL -->
+  <div class="modal fade" id="viewProofModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Proof of Payment</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="proofImage" src="" alt="Proof of Payment" class="img-fluid rounded shadow">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase -->
+  <script type="module" src="../common/js/firebase.js"></script>
+  <script type="module" src="../common/js/admin.js"></script>
+
+  <!-- Sidebar Toggle -->
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebar = document.getElementById('toggleSidebar');
+    toggleSidebar?.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+  </script>
+
+  <!-- Logout functionality -->
+  <script type="module">
+    import { logout } from "../common/js/auth.js";
+    document.getElementById('btn-logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await logout();
+      window.location.href = "../admin-login.html";
+    });
+    document.getElementById('logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await logout();
+      window.location.href = "../admin-login.html";
+    });
+  </script>
+
+  <!-- Payments Functionality -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const viewProofModal = new bootstrap.Modal(document.getElementById('viewProofModal'));
+
+      // Approve Payment
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.approve-payment')) {
+          const row = e.target.closest('tr');
+          const statusCell = row.querySelectorAll('td')[6]; // Status column
+          statusCell.innerHTML = '<span class="badge bg-success">Approved</span>';
+          alert("Payment approved successfully!");
+        }
+      });
+
+      // Deny Payment
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.deny-payment')) {
+          const row = e.target.closest('tr');
+          const statusCell = row.querySelectorAll('td')[6]; // Status column
+          statusCell.innerHTML = '<span class="badge bg-danger">Denied</span>';
+          alert("Payment denied.");
+        }
+      });
+
+      // View Proof Image
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.proof-image')) {
+          const img = e.target;
+          const proofImg = document.getElementById('proofImage');
+          proofImg.src = img.src;
+          viewProofModal.show();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bills Management | APTI Admin</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="../common/css/styles.css">
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="../common/images/logo.png" alt="Logo" height="40" class="me-2"> APTI Admin
+    </div>
+    <a href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a href="units.html"><i class="bi bi-building me-2"></i> Units</a>
+    <a href="bills.html" class="active"><i class="bi bi-receipt me-2"></i> Bills</a>
+    <a href="payment.html"><i class="bi bi-cash-coin me-2"></i> Payments</a>
+    <a href="maintenance.html"><i class="bi bi-tools me-2"></i> Maintenance</a>
+    <a href="announcements.html"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+    <a href="tenants.html"><i class="bi bi-people me-2"></i> Tenants</a>
+    <a href="documents.html"><i class="bi bi-file-earmark-text me-2"></i> Documents</a>
+    <a href="sms.html"><i class="bi bi-chat-dots me-2"></i> Rent Reminders</a>
+    <div class="logout mt-auto">
+      <a href="#" id="btn-logout"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <nav class="d-flex justify-content-between align-items-center mb-4">
+      <button class="btn btn-outline-secondary d-lg-none" id="toggleSidebar"><i class="bi bi-list"></i></button>
+      <h4 class="fw-bold text-primary mb-0">Manage Bills</h4>
+      <div class="dropdown">
+        <a href="#" class="text-dark dropdown-toggle text-decoration-none" id="userMenu" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle fs-5"></i> <span id="adminName">Admin</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#">Profile</a></li>
+          <li><a class="dropdown-item text-danger" href="#" id="logout">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-semibold">Tenant Billing Records</h5>
+      <button class="btn btn-main" data-bs-toggle="modal" data-bs-target="#addBillModal">
+        <i class="bi bi-plus-lg"></i> Add Bill
+      </button>
+    </div>
+
+    <!-- Bills Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Bill ID</th>
+            <th>Tenant Name</th>
+            <th>Unit</th>
+            <th>Rent</th>
+            <th>Water</th>
+            <th>Electricity</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="billTable">
+          <tr>
+            <td>B-1001</td>
+            <td>Juan Dela Cruz</td>
+            <td>Room 101</td>
+            <td>₱ 8,000</td>
+            <td>₱ 500</td>
+            <td>₱ 1,200</td>
+            <td><strong>₱ 9,700</strong></td>
+            <td><span class="badge bg-danger">Unpaid</span></td>
+            <td>Oct 30, 2025</td>
+            <td>
+              <button class="btn btn-sm btn-outline-success me-1 approve-bill"><i class="bi bi-check2-circle"></i></button>
+              <button class="btn btn-sm btn-outline-primary me-1 edit-bill"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-danger delete-bill"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- ADD BILL MODAL -->
+  <div class="modal fade" id="addBillModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create New Bill</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addBillForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Tenant</label>
+                <select id="billTenant" class="form-select" required>
+                  <option value="">Select Tenant</option>
+                  <option>Juan Dela Cruz</option>
+                  <option>Maria Santos</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Unit</label>
+                <input type="text" class="form-control" id="billUnit" placeholder="Auto-assigned" readonly>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Rent (₱)</label>
+                <input type="number" class="form-control" id="billRent" value="8000" readonly>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Water (₱)</label>
+                <input type="number" class="form-control" id="billWater" placeholder="Enter amount" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Electricity (₱)</label>
+                <input type="number" class="form-control" id="billElectricity" placeholder="Enter amount" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Due Date</label>
+                <input type="date" class="form-control" id="billDue" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select id="billStatus" class="form-select">
+                  <option value="Unpaid">Unpaid</option>
+                  <option value="Paid">Paid</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-main" id="saveBill">Save Bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT BILL MODAL -->
+  <div class="modal fade" id="editBillModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Bill</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editBillForm">
+            <input type="hidden" id="editBillId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Tenant</label>
+                <input type="text" class="form-control" id="editBillTenant" readonly>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Unit</label>
+                <input type="text" class="form-control" id="editBillUnit" readonly>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Rent (₱)</label>
+                <input type="number" class="form-control" id="editBillRent" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Water (₱)</label>
+                <input type="number" class="form-control" id="editBillWater" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Electricity (₱)</label>
+                <input type="number" class="form-control" id="editBillElectricity" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Total (₱)</label>
+                <input type="number" class="form-control" id="editBillTotal" readonly>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select id="editBillStatus" class="form-select">
+                  <option value="Unpaid">Unpaid</option>
+                  <option value="Paid">Paid</option>
+                </select>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Due Date</label>
+                <input type="date" class="form-control" id="editBillDue" required>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-main" id="saveEditBill">Update Bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase -->
+  <script type="module" src="../common/js/firebase.js"></script>
+  <script type="module" src="../common/js/auth.js"></script>
+  <script type="module" src="../common/js/admin.js"></script>
+
+  <!-- Auth Guard and Bills Logic -->
+  <script type="module">
+    import { onAuthStateChange, getUserProfile, logout } from "../common/js/auth.js";
+    import { getBills, addBill, getTenants } from "../common/js/admin.js";
+
+    onAuthStateChange(async (user) => {
+      if (!user) {
+        window.location.href = "../admin-login.html";
+        return;
+      }
+
+      try {
+        const profile = await getUserProfile(user.uid);
+        if (profile.role !== 'admin') {
+          window.location.href = "../admin-login.html";
+          return;
+        }
+
+        // Display admin name
+        document.getElementById('adminName').textContent = profile.name;
+
+        // Load bills and tenants
+        await loadBills();
+        await loadTenants();
+      } catch (error) {
+        console.error("Error loading profile:", error);
+        window.location.href = "../admin-login.html";
+      }
+    });
+
+    async function loadBills() {
+      try {
+        const bills = await getBills();
+        const billTable = document.getElementById('billTable');
+        billTable.innerHTML = bills.map(bill => `
+          <tr>
+            <td>${bill.id}</td>
+            <td>${bill.tenantName}</td>
+            <td>${bill.unit}</td>
+            <td>₱ ${bill.rent}</td>
+            <td>₱ ${bill.water}</td>
+            <td>₱ ${bill.electricity}</td>
+            <td><strong>₱ ${bill.total}</strong></td>
+            <td><span class="badge bg-${bill.status === 'Paid' ? 'success' : 'danger'}">${bill.status}</span></td>
+            <td>${new Date(bill.dueDate.seconds * 1000).toLocaleDateString()}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-success me-1" onclick="markPaid('${bill.id}')"><i class="bi bi-check2-circle"></i></button>
+              <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-danger" onclick="deleteBill('${bill.id}')"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (error) {
+        console.error("Error loading bills:", error);
+      }
+    }
+
+    async function loadTenants() {
+      try {
+        const tenants = await getTenants();
+        const tenantSelect = document.getElementById('billTenant');
+        tenantSelect.innerHTML = '<option value="">Select Tenant</option>' +
+          tenants.map(tenant => `<option value="${tenant.id}">${tenant.name}</option>`).join('');
+      } catch (error) {
+        console.error("Error loading tenants:", error);
+      }
+    }
+
+    // Add bill
+    document.getElementById('saveBill').addEventListener('click', async () => {
+      const tenantId = document.getElementById('billTenant').value;
+      const water = parseFloat(document.getElementById('billWater').value);
+      const electricity = parseFloat(document.getElementById('billElectricity').value);
+      const dueDate = document.getElementById('billDue').value;
+      const status = document.getElementById('billStatus').value;
+
+      if (!tenantId || !water || !electricity || !dueDate) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const rent = 8000; // Fixed rent
+      const total = rent + water + electricity;
+
+      try {
+        await addBill({
+          tenantId,
+          tenantName: document.getElementById('billTenant').selectedOptions[0].text,
+          unit: document.getElementById('billUnit').value,
+          rent,
+          water,
+          electricity,
+          total,
+          status,
+          dueDate: new Date(dueDate),
+          createdAt: new Date()
+        });
+        alert("Bill added successfully!");
+        document.getElementById('addBillForm').reset();
+        loadBills();
+      } catch (error) {
+        console.error("Error adding bill:", error);
+        alert("Error adding bill");
+      }
+    });
+
+    // Logout
+    document.getElementById('btn-logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await logout();
+      window.location.href = "../admin-login.html";
+    });
+
+    document.getElementById('logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await logout();
+      window.location.href = "../admin-login.html";
+    });
+  </script>
+
+  <!-- Sidebar Toggle -->
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebar = document.getElementById('toggleSidebar');
+    toggleSidebar?.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+
+    // Bills functionality
+    let billCounter = 1002; // Next ID after B-1001
+
+    // Enhance Add Bill to update table client-side
+    document.getElementById('saveBill').addEventListener('click', () => {
+      const tenantId = document.getElementById('billTenant').value;
+      const tenantName = document.getElementById('billTenant').selectedOptions[0].text;
+      const unit = document.getElementById('billUnit').value;
+      const rent = parseFloat(document.getElementById('billRent').value);
+      const water = parseFloat(document.getElementById('billWater').value);
+      const electricity = parseFloat(document.getElementById('billElectricity').value);
+      const dueDate = document.getElementById('billDue').value;
+      const status = document.getElementById('billStatus').value;
+
+      if (!tenantId || isNaN(water) || isNaN(electricity) || !dueDate) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const total = rent + water + electricity;
+      const billId = `B-${billCounter++}`;
+
+      // Create new row
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td>${billId}</td>
+        <td>${tenantName}</td>
+        <td>${unit}</td>
+        <td>₱ ${rent.toLocaleString()}</td>
+        <td>₱ ${water.toLocaleString()}</td>
+        <td>₱ ${electricity.toLocaleString()}</td>
+        <td><strong>₱ ${total.toLocaleString()}</strong></td>
+        <td><span class="badge bg-${status === 'Paid' ? 'success' : 'danger'}">${status}</span></td>
+        <td>${new Date(dueDate).toLocaleDateString()}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-success me-1 approve-bill"><i class="bi bi-check2-circle"></i></button>
+          <button class="btn btn-sm btn-outline-primary me-1 edit-bill"><i class="bi bi-pencil"></i></button>
+          <button class="btn btn-sm btn-outline-danger delete-bill"><i class="bi bi-trash"></i></button>
+        </td>
+      `;
+
+      document.getElementById('billTable').appendChild(newRow);
+      alert("Bill added successfully!");
+      document.getElementById('addBillForm').reset();
+    });
+
+    // Edit Bill functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const editModal = new bootstrap.Modal(document.getElementById('editBillModal'));
+
+      // Edit button click
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.edit-bill')) {
+          const row = e.target.closest('tr');
+          const cells = row.querySelectorAll('td');
+
+          // Store original data
+          window.originalBillData = {
+            id: cells[0].textContent,
+            tenant: cells[1].textContent,
+            unit: cells[2].textContent,
+            rent: parseFloat(cells[3].textContent.replace('₱ ', '').replace(',', '')),
+            water: parseFloat(cells[4].textContent.replace('₱ ', '').replace(',', '')),
+            electricity: parseFloat(cells[5].textContent.replace('₱ ', '').replace(',', '')),
+            total: parseFloat(cells[6].textContent.replace('<strong>₱ ', '').replace('</strong>', '').replace(',', '')),
+            status: cells[7].querySelector('span').textContent,
+            dueDate: cells[8].textContent
+          };
+
+          // Populate form
+          document.getElementById('editBillId').value = window.originalBillData.id;
+          document.getElementById('editBillTenant').value = window.originalBillData.tenant;
+          document.getElementById('editBillUnit').value = window.originalBillData.unit;
+          document.getElementById('editBillRent').value = window.originalBillData.rent;
+          document.getElementById('editBillWater').value = window.originalBillData.water;
+          document.getElementById('editBillElectricity').value = window.originalBillData.electricity;
+          document.getElementById('editBillTotal').value = window.originalBillData.total;
+          document.getElementById('editBillStatus').value = window.originalBillData.status;
+          document.getElementById('editBillDue').value = new Date(window.originalBillData.dueDate).toISOString().split('T')[0];
+
+          // Store row reference
+          window.currentBillRow = row;
+
+          editModal.show();
+        }
+      });
+
+      // Auto-calculate total on input change
+      ['editBillRent', 'editBillWater', 'editBillElectricity'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const rent = parseFloat(document.getElementById('editBillRent').value) || 0;
+          const water = parseFloat(document.getElementById('editBillWater').value) || 0;
+          const electricity = parseFloat(document.getElementById('editBillElectricity').value) || 0;
+          const total = rent + water + electricity;
+          document.getElementById('editBillTotal').value = total;
+        });
+      });
+
+      // Save Edit Bill
+      document.getElementById('saveEditBill').addEventListener('click', function() {
+        const row = window.currentBillRow;
+        const cells = row.querySelectorAll('td');
+        let hasChanges = false;
+
+        const newRent = parseFloat(document.getElementById('editBillRent').value);
+        const newWater = parseFloat(document.getElementById('editBillWater').value);
+        const newElectricity = parseFloat(document.getElementById('editBillElectricity').value);
+        const newTotal = parseFloat(document.getElementById('editBillTotal').value);
+        const newStatus = document.getElementById('editBillStatus').value;
+        const newDueDate = document.getElementById('editBillDue').value;
+
+        // Update only if changed
+        if (newRent !== window.originalBillData.rent) {
+          cells[3].textContent = `₱ ${newRent.toLocaleString()}`;
+          hasChanges = true;
+        }
+        if (newWater !== window.originalBillData.water) {
+          cells[4].textContent = `₱ ${newWater.toLocaleString()}`;
+          hasChanges = true;
+        }
+        if (newElectricity !== window.originalBillData.electricity) {
+          cells[5].textContent = `₱ ${newElectricity.toLocaleString()}`;
+          hasChanges = true;
+        }
+        if (newTotal !== window.originalBillData.total) {
+          cells[6].innerHTML = `<strong>₱ ${newTotal.toLocaleString()}</strong>`;
+          hasChanges = true;
+        }
+        if (newStatus !== window.originalBillData.status) {
+          cells[7].innerHTML = `<span class="badge bg-${newStatus === 'Paid' ? 'success' : 'danger'}">${newStatus}</span>`;
+          hasChanges = true;
+        }
+        if (newDueDate !== new Date(window.originalBillData.dueDate).toISOString().split('T')[0]) {
+          cells[8].textContent = new Date(newDueDate).toLocaleDateString();
+          hasChanges = true;
+        }
+
+        if (hasChanges) {
+          alert('Bill updated successfully!');
+        } else {
+          alert('No changes detected.');
+        }
+
+        editModal.hide();
+        delete window.originalBillData;
+        delete window.currentBillRow;
+      });
+
+      // Reset form on modal close
+      document.getElementById('editBillModal').addEventListener('hidden.bs.modal', function() {
+        if (window.originalBillData) {
+          document.getElementById('editBillTenant').value = window.originalBillData.tenant;
+          document.getElementById('editBillUnit').value = window.originalBillData.unit;
+          document.getElementById('editBillRent').value = window.originalBillData.rent;
+          document.getElementById('editBillWater').value = window.originalBillData.water;
+          document.getElementById('editBillElectricity').value = window.originalBillData.electricity;
+          document.getElementById('editBillTotal').value = window.originalBillData.total;
+          document.getElementById('editBillStatus').value = window.originalBillData.status;
+          document.getElementById('editBillDue').value = new Date(window.originalBillData.dueDate).toISOString().split('T')[0];
+          delete window.originalBillData;
+          delete window.currentBillRow;
+        }
+      });
+
+      // Approve Bill (Check button)
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.approve-bill')) {
+          const row = e.target.closest('tr');
+          const statusCell = row.querySelectorAll('td')[7];
+          const currentStatus = statusCell.querySelector('span').textContent;
+
+          if (currentStatus === 'Paid') {
+            alert('Bill is already paid.');
+            return;
+          }
+
+          const confirmApprove = confirm('Approve this bill payment? (Mark as Paid)');
+          if (confirmApprove) {
+            statusCell.innerHTML = '<span class="badge bg-success">Paid</span>';
+            alert('Bill approved.');
+          } else {
+            alert('Action denied.');
+          }
+        }
+      });
+
+      // Delete Bill (Trash button)
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.delete-bill')) {
+          const row = e.target.closest('tr');
+          const confirmDelete = confirm('Remove this bill? (Only if tenant no longer lives here)');
+          if (confirmDelete) {
+            row.remove();
+            alert('Bill removed.');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

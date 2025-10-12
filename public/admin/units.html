@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Units Management | APTI Admin</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="../common/css/styles.css">
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="../common/images/Logo.png" alt="Logo" height="40" class="me-2"> APTI Admin
+    </div>
+    <a href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+    <a href="units.html" class="active"><i class="bi bi-building me-2"></i> Units</a>
+    <a href="bills.html"><i class="bi bi-receipt me-2"></i> Bills</a>
+    <a href="payment.html"><i class="bi bi-cash-coin me-2"></i> Payments</a>
+    <a href="maintenance.html"><i class="bi bi-tools me-2"></i> Maintenance</a>
+    <a href="announcements.html"><i class="bi bi-megaphone me-2"></i> Announcements</a>
+    <a href="tenants.html"><i class="bi bi-people me-2"></i> Tenants</a>
+    <a href="documents.html"><i class="bi bi-file-earmark-text me-2"></i> Documents</a>
+    <a href="sms.html"><i class="bi bi-chat-dots me-2"></i> Rent Reminders</a>
+    <div class="logout mt-auto">
+      <a href="#" id="btn-logout"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <nav class="d-flex justify-content-between align-items-center mb-4">
+      <button class="btn btn-outline-secondary d-lg-none" id="toggleSidebar"><i class="bi bi-list"></i></button>
+      <h4 class="fw-bold text-primary mb-0">Manage Units</h4>
+      <div class="dropdown">
+        <a href="#" class="text-dark dropdown-toggle text-decoration-none" id="userMenu" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle fs-5"></i> <span id="adminName">Admin</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#">Profile</a></li>
+          <li><a class="dropdown-item text-danger" href="#" id="logout">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-semibold">Apartment Units List</h5>
+      <button class="btn btn-main" data-bs-toggle="modal" data-bs-target="#addUnitModal">
+        <i class="bi bi-plus-lg"></i> Add Unit
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Unit ID</th>
+            <th>Unit Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Tenant</th>
+            <th>Image</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="unitTable">
+          <tr>
+            <td>U-101</td>
+            <td>Room 101</td>
+            <td>Studio</td>
+            <td>₱ 8,000</td>
+            <td><span class="badge bg-success">Occupied</span></td>
+            <td>Juan Dela Cruz</td>
+            <td><img src="../image/sample-room.jpg" alt="unit" width="60" class="rounded"></td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary me-1 edit-btn"><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Add Unit Modal -->
+  <div class="modal fade" id="addUnitModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Unit</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addUnitForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Unit Name</label>
+                <input type="text" class="form-control" id="unitName" placeholder="e.g., Room 101" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Unit Type</label>
+                <select class="form-select" id="unitType" required>
+                  <option value="">Select Type</option>
+                  <option value="Studio">Studio</option>
+                  <option value="1 Bedroom">1 Bedroom</option>
+                  <option value="2 Bedroom">2 Bedroom</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Price (₱)</label>
+                <input type="number" class="form-control" id="unitPrice" placeholder="e.g., 8000" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Assign Tenant (optional)</label>
+                <select class="form-select" id="tenantAssign">
+                  <option value="">Select Tenant</option>
+                  <option>Juan Dela Cruz</option>
+                  <option>Maria Santos</option>
+                </select>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Upload Room Image</label>
+                <input type="file" class="form-control" id="unitImage" accept="image/*">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-main" id="saveUnit">Save Unit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Unit Modal -->
+  <div class="modal fade" id="editUnitModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Unit</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editUnitForm">
+            <input type="hidden" id="editUnitId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Unit Name</label>
+                <input type="text" class="form-control" id="editUnitName" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Unit Type</label>
+                <select class="form-select" id="editUnitType" required>
+                  <option value="Studio">Studio</option>
+                  <option value="1 Bedroom">1 Bedroom</option>
+                  <option value="2 Bedroom">2 Bedroom</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Price (₱)</label>
+                <input type="number" class="form-control" id="editUnitPrice" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select class="form-select" id="editUnitStatus" required>
+                  <option value="Occupied">Occupied</option>
+                  <option value="Vacant">Vacant</option>
+                  <option value="Under Maintenance">Under Maintenance</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Assign Tenant (optional)</label>
+                <select class="form-select" id="editTenantAssign">
+                  <option value="">Select Tenant</option>
+                  <option>Juan Dela Cruz</option>
+                  <option>Maria Santos</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Current Image</label>
+                <img id="editCurrentImage" src="" alt="Current Unit Image" class="img-thumbnail" style="width: 100px; height: 100px; object-fit: cover;">
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Upload New Room Image (optional)</label>
+                <input type="file" class="form-control" id="editUnitImage" accept="image/*">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-main" id="saveEditUnit">Update Unit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Firebase -->
+  <script type="module" src="../common/js/firebase.js"></script>
+  <script type="module" src="../common/js/admin.js"></script>
+
+  <!-- Sidebar Toggle -->
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebar = document.getElementById('toggleSidebar');
+    toggleSidebar?.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+
+    // Example modal handler
+    document.getElementById('saveUnit').addEventListener('click', () => {
+      alert("New unit has been added successfully!");
+      document.getElementById('addUnitForm').reset();
+    });
+
+    // Edit Unit Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const editButtons = document.querySelectorAll('.edit-btn');
+      const editModal = new bootstrap.Modal(document.getElementById('editUnitModal'));
+
+      editButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const row = this.closest('tr');
+          if (!row) {
+            console.error('Row not found for edit button');
+            return;
+          }
+          const cells = row.querySelectorAll('td');
+
+          // Store original data
+          window.originalData = {
+            name: cells[1].textContent,
+            type: cells[2].textContent,
+            price: cells[3].textContent.replace('₱ ', ''),
+            status: cells[4].querySelector('span').textContent,
+            tenant: cells[5].textContent,
+            imageSrc: cells[6].querySelector('img').src
+          };
+
+          // Populate form fields
+          document.getElementById('editUnitId').value = cells[0].textContent; // Hidden ID
+          document.getElementById('editUnitName').value = window.originalData.name;
+          document.getElementById('editUnitType').value = window.originalData.type;
+          document.getElementById('editUnitPrice').value = window.originalData.price;
+          document.getElementById('editUnitStatus').value = window.originalData.status;
+          document.getElementById('editTenantAssign').value = window.originalData.tenant;
+          document.getElementById('editCurrentImage').src = window.originalData.imageSrc;
+
+          // Store row reference for update
+          window.currentRow = row;
+
+          editModal.show();
+        });
+      });
+
+      // Save Edit Unit
+      document.getElementById('saveEditUnit').addEventListener('click', function() {
+        const row = window.currentRow;
+        const cells = row.querySelectorAll('td');
+        let hasChanges = false;
+
+        const newName = document.getElementById('editUnitName').value;
+        const newType = document.getElementById('editUnitType').value;
+        const newPrice = document.getElementById('editUnitPrice').value;
+        const newStatus = document.getElementById('editUnitStatus').value;
+        const newTenant = document.getElementById('editTenantAssign').value || '';
+        const newImageFile = document.getElementById('editUnitImage').files[0];
+
+        // Update only if changed
+        if (newName !== window.originalData.name) {
+          cells[1].textContent = newName;
+          hasChanges = true;
+        }
+        if (newType !== window.originalData.type) {
+          cells[2].textContent = newType;
+          hasChanges = true;
+        }
+        if (newPrice !== window.originalData.price) {
+          cells[3].textContent = '₱ ' + newPrice;
+          hasChanges = true;
+        }
+        if (newStatus !== window.originalData.status) {
+          cells[4].innerHTML = `<span class="badge ${newStatus === 'Occupied' ? 'bg-success' : newStatus === 'Vacant' ? 'bg-warning' : 'bg-secondary'}">${newStatus}</span>`;
+          hasChanges = true;
+        }
+        if (newTenant !== window.originalData.tenant) {
+          cells[5].textContent = newTenant;
+          hasChanges = true;
+        }
+
+        // Handle image update (always a change if file selected)
+        if (newImageFile) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            cells[6].innerHTML = `<img src="${e.target.result}" alt="unit" width="60" class="rounded">`;
+          };
+          reader.readAsDataURL(newImageFile);
+          hasChanges = true;
+        }
+
+        if (hasChanges) {
+          alert('Unit updated successfully!');
+        } else {
+          alert('No changes detected.');
+        }
+
+        editModal.hide();
+        // Clear original data
+        delete window.originalData;
+        delete window.currentRow;
+      });
+
+      // Reset form on modal close/cancel
+      document.getElementById('editUnitModal').addEventListener('hidden.bs.modal', function() {
+        if (window.originalData) {
+          document.getElementById('editUnitName').value = window.originalData.name;
+          document.getElementById('editUnitType').value = window.originalData.type;
+          document.getElementById('editUnitPrice').value = window.originalData.price;
+          document.getElementById('editUnitStatus').value = window.originalData.status;
+          document.getElementById('editTenantAssign').value = window.originalData.tenant;
+          document.getElementById('editCurrentImage').src = window.originalData.imageSrc;
+          document.getElementById('editUnitImage').value = ''; // Clear file input
+          delete window.originalData;
+        }
+      });
+    });
+  </script>
+
+  <!-- Logout functionality -->
+  <script type="module">
+    import { logout } from "../common/js/auth.js";
+    document.getElementById('btn-logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await logout();
+      window.location.href = "../admin-login.html";
+    });
+    document.getElementById('logout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      await logout();
+      window.location.href = "../admin-login.html";
+    });
+  </script>
+</body>
+</html>
