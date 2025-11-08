@@ -181,12 +181,12 @@
     const toggleSidebar = document.getElementById('toggleSidebar');
     toggleSidebar?.addEventListener('click', () => {
       sidebar.classList.toggle('active');
-      // Adjust main content margin when sidebar toggled
       const mainContent = document.querySelector('.main-content');
+      const sidebarWidth = getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width');
       if (sidebar.classList.contains('active')) {
         mainContent.style.marginLeft = '0';
       } else {
-        mainContent.style.marginLeft = '250px';
+        mainContent.style.marginLeft = sidebarWidth.trim() || '250px';
       }
     });
   </script>

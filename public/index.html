@@ -26,33 +26,48 @@
       background: linear-gradient(to right, #e3f2fd, #f8f9fa);
       color: #333;
     }
+    .navbar {
+      min-height: 64px;
+    }
+    .nav-supplement {
+      max-width: 180px;
+    }
     .hero {
-      min-height: 85vh;
+      min-height: clamp(70vh, 78vh, 85vh);
+      padding-top: clamp(3rem, 6vw, 6rem);
+      padding-bottom: clamp(3rem, 6vw, 6rem);
       display: flex;
       align-items: center;
     }
-    .btn-main {
-      background-color: #0d6efd;
-      color: #fff;
-      font-weight: 500;
-      border-radius: 8px;
-      padding: 10px 24px;
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 1.2;
     }
-    .btn-main:hover {
-      background-color: #084298;
-      color: #fff;
+    .hero .lead {
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+    }
+    .hero .btn {
+      margin-bottom: 0.75rem;
+    }
+    .hero-img {
+      max-width: min(100%, 520px);
+      margin-inline: auto;
     }
     .section-title {
       font-weight: 600;
-      margin-bottom: 1.5rem;
+      margin-bottom: clamp(1rem, 3vw, 1.5rem);
       color: #0d6efd;
+    }
+    .section-title + p,
+    .section-title + .lead {
+      max-width: 640px;
+      margin-inline: auto;
     }
     footer {
       background: #0d6efd;
       color: #fff;
-      padding: 10px 0;
+      padding: 16px 0;
     }
-    /* Admin Modal Styling */
     .modal-content {
       border-radius: 16px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -97,6 +112,9 @@
     .btn-primary:hover {
       background-color: #084298;
     }
+    .btn-outline-primary {
+      padding-inline: clamp(1rem, 2vw, 1.5rem);
+    }
     .btn-outline-secondary {
       border-radius: 8px;
     }
@@ -105,6 +123,80 @@
     }
     .text-danger {
       color: #dc3545 !important;
+    }
+    @media (max-width: 1199px) {
+      .navbar .container,
+      .hero,
+      #about,
+      #features,
+      #contact {
+        max-width: none;
+      }
+      .hero .row {
+        row-gap: 2rem;
+      }
+      .hero [class*='col-'] {
+        text-align: center;
+      }
+      .hero [class*='col-']:first-child {
+        text-align: center;
+      }
+    }
+    @media (max-width: 991px) {
+      .navbar .ms-lg-3 {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .navbar .btn {
+        flex: 1 1 auto;
+      }
+      .nav-supplement {
+        display: none;
+      }
+      .hero {
+        min-height: auto;
+      }
+      .hero [class*='col-'] {
+        text-align: center !important;
+      }
+      .hero .btn-main,
+      .hero .btn-outline-primary {
+        width: min(100%, 220px);
+      }
+    }
+    @media (max-width: 575px) {
+      .navbar .container {
+        padding-inline: 1rem;
+      }
+      .hero {
+        padding-top: 4.5rem;
+      }
+      .hero .btn-main,
+      .hero .btn-outline-primary {
+        width: 100%;
+      }
+      #features .col-md-4,
+      #features .col-lg-4 {
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      footer {
+        text-align: center;
+      }
+    }
+    @media (min-width: 1400px) {
+      .hero {
+        min-height: 78vh;
+        padding-block: 7rem;
+      }
+      .hero .row {
+        align-items: center;
+      }
+      .hero-img {
+        max-width: 560px;
+      }
     }
   </style>
 </head>
@@ -131,23 +223,16 @@
           <a href="#" class="btn btn-outline-secondary me-2" id="btn-admin-login">Admin Login</a>
         </div>
 
-  <div class="ms-auto d-none d-lg-block">
-    <img src="../public/common/images/APTI Survey.png" alt="Survey" height="40">
-  </div>
-</div>
-    </div>
-  </nav>
-
-
-=======
-          <a href="#" class="btn btn-outline-secondary me-2" id="btn-admin-login">Admin Login</a>
+        <div class="ms-lg-4 nav-supplement d-none d-lg-block text-center">
+          <img src="../public/common/images/APTI Survey.png" alt="Survey" class="img-fluid">
         </div>
+      </div>
     </div>
-
   </nav>
+
 
   <!-- HERO SECTION -->
-  <section class="hero container text-center text-md-start mt-5 pt-5">
+  <section class="hero container text-center text-md-start mt-5 pt-5" id="hero">
     <div class="row align-items-center">
       <div class="col-md-6">
         <h1 class="fw-bold mb-3">Simplify Apartment Management with <span class="text-primary">APTI</span></h1>
