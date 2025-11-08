@@ -106,6 +106,105 @@
     .text-danger {
       color: #dc3545 !important;
     }
+
+    /* Responsive adjustments for 1360x760 to 1920x1080 */
+    @media (min-width: 1360px) and (max-width: 1439px) {
+      .hero {
+        min-height: 70vh;
+        padding: 2rem 0;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero .lead {
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 1.75rem;
+      }
+      #features .fs-1 {
+        font-size: 2.5rem !important;
+      }
+      .navbar-brand img {
+        height: 36px;
+      }
+    }
+
+    @media (min-width: 1440px) and (max-width: 1679px) {
+      .hero {
+        min-height: 75vh;
+        padding: 2.5rem 0;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      .hero .lead {
+        font-size: 1.1rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      #features .fs-1 {
+        font-size: 2.75rem !important;
+      }
+    }
+
+    @media (min-width: 1680px) and (max-width: 1919px) {
+      .hero {
+        min-height: 80vh;
+        padding: 3rem 0;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .hero .lead {
+        font-size: 1.15rem;
+      }
+      .section-title {
+        font-size: 2.25rem;
+      }
+      #features .fs-1 {
+        font-size: 3rem !important;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .hero {
+        min-height: 85vh;
+        padding: 3.5rem 0;
+      }
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+      .hero .lead {
+        font-size: 1.25rem;
+      }
+      .section-title {
+        font-size: 2.5rem;
+      }
+      #features .fs-1 {
+        font-size: 3.5rem !important;
+      }
+      .container {
+        max-width: 1400px;
+      }
+    }
+
+    /* Ensure images scale properly */
+    .hero img,
+    #about img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Navbar button responsive sizing */
+    @media (min-width: 1360px) {
+      .navbar .btn {
+        font-size: clamp(0.85rem, 0.9vw, 1rem);
+        padding: clamp(0.4rem, 0.5vw, 0.6rem) clamp(0.8rem, 1vw, 1.2rem);
+      }
+    }
   </style>
 </head>
 
@@ -127,23 +226,11 @@
         </ul>
         <div class="ms-lg-3">
           <a href="#" class="btn btn-outline-primary me-2" id="btn-login">Login</a>
-          <a href="#" class="btn btn-main" id="btn-signup">Sign Up</a>
-          <a href="#" class="btn btn-outline-secondary me-2" id="btn-admin-login">Admin Login</a>
+          <a href="#" class="btn btn-main me-2" id="btn-signup">Sign Up</a>
+          <a href="#" class="btn btn-outline-secondary" id="btn-admin-login">Admin Login</a>
         </div>
-
-  <div class="ms-auto d-none d-lg-block">
-    <img src="../public/common/images/APTI Survey.png" alt="Survey" height="40">
-  </div>
-</div>
+      </div>
     </div>
-  </nav>
-
-
-=======
-          <a href="#" class="btn btn-outline-secondary me-2" id="btn-admin-login">Admin Login</a>
-        </div>
-    </div>
-
   </nav>
 
   <!-- HERO SECTION -->
